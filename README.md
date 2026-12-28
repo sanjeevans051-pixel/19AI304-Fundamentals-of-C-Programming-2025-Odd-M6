@@ -33,7 +33,48 @@ To develop a C program using the static storage class in a function with a param
 ### Step 8:
   Stop
 # Program:
+#include <stdio.h>
+
+struct employee { int eno; char ename[50]; float salary; };
+
+int main() { struct employee e[100]; int n, i; float high;
+
+/* Input number of employees */
+scanf("%d", &n);
+
+/* Input employee details */
+for (i = 0; i < n; i++) {
+    scanf("%d", &e[i].eno);
+    getchar();  // clear newline
+    fgets(e[i].ename, sizeof(e[i].ename), stdin);
+    scanf("%f", &e[i].salary);
+}
+
+/* Initialize highest salary */
+high = e[0].salary;
+
+/* Find highest salary */
+for (i = 1; i < n; i++) {
+    if (e[i].salary > high) {
+        high = e[i].salary;
+    }
+}
+
+/* Print employee(s) with highest salary */
+printf("Employee(s) with Highest Salary:\n");
+for (i = 0; i < n; i++) {
+    if (e[i].salary == high) {
+        printf("Employee No: %d\n", e[i].eno);
+        printf("Employee Name: %s", e[i].ename);
+        printf("Salary: %.2f\n", e[i].salary);
+    }
+}
+
+return 0;
+}
 # Output:
+<img width="1612" height="707" alt="image" src="https://github.com/user-attachments/assets/dcf144e8-3404-42d4-ac17-7e57dc13cb8b" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -79,7 +120,69 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+#include <stdio.h>
+
+/* Function declarations */ int add(int a, int b); int subtract(int a, int b); int multiply(int a, int b); int divide(int a, int b);
+
+int main() { int num1, num2, choice, result;
+
+/* Function pointer declaration */
+int (*operation)(int, int);
+
+/* Read two integers */
+scanf("%d %d", &num1, &num2);
+
+/* Display menu */
+printf("1. Add\n");
+printf("2. Subtract\n");
+printf("3. Multiply\n");
+printf("4. Divide\n");
+
+/* Read user choice */
+scanf("%d", &choice);
+
+/* Assign function pointer using switch */
+switch (choice) {
+    case 1:
+        operation = add;
+        break;
+    case 2:
+        operation = subtract;
+        break;
+    case 3:
+        operation = multiply;
+        break;
+    case 4:
+        if (num2 == 0) {
+            printf("Error: Division by zero not allowed\n");
+            return 0;
+        }
+        operation = divide;
+        break;
+    default:
+        printf("Invalid choice\n");
+        return 0;
+}
+
+/* Call function using function pointer */
+result = operation(num1, num2);
+
+/* Display result */
+printf("Result = %d", result);
+
+return 0;
+}
+
+/* Function definitions */ int add(int a, int b) { return a + b; }
+
+int subtract(int a, int b) { return a - b; }
+
+int multiply(int a, int b) { return a * b; }
+
+int divide(int a, int b) { return a / b; }
 # Output:
+<img width="1606" height="707" alt="image" src="https://github.com/user-attachments/assets/beba65a7-761e-459a-8219-01a26d52527a" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -123,7 +226,49 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+struct employee { int eno; char ename[50]; float salary; };
+
+int main() { struct employee e[100]; int n, i; float high;
+
+/* Input number of employees */
+scanf("%d", &n);
+
+/* Input employee details */
+for (i = 0; i < n; i++) {
+    scanf("%d", &e[i].eno);
+    getchar();  // clear newline
+    fgets(e[i].ename, sizeof(e[i].ename), stdin);
+    scanf("%f", &e[i].salary);
+}
+
+/* Initialize highest salary */
+high = e[0].salary;
+
+/* Find highest salary */
+for (i = 1; i < n; i++) {
+    if (e[i].salary > high) {
+        high = e[i].salary;
+    }
+}
+
+/* Print employee(s) with highest salary */
+printf("Employee(s) with Highest Salary:\n");
+for (i = 0; i < n; i++) {
+    if (e[i].salary == high) {
+        printf("Employee No: %d\n", e[i].eno);
+        printf("Employee Name: %s", e[i].ename);
+        printf("Salary: %.2f\n", e[i].salary);
+    }
+}
+
+return 0;
+}
 # Output:
+
+<img width="1592" height="669" alt="image" src="https://github.com/user-attachments/assets/562529c7-5461-4a5c-8fd3-f57f74eb49ff" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -166,7 +311,53 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9:
   Stop
 # Program:
+#include <stdio.h>
+
+struct date { int c_date, c_month, c_year; int b_date, b_month, b_year; int cal_date, cal_month, cal_year; };
+
+/* Function declaration */ void findAge(struct date *d);
+
+int main() { struct date d;
+
+/* Initialize current date */
+scanf("%d %d %d", &d.c_date, &d.c_month, &d.c_year);
+
+/* Initialize birth date */
+scanf("%d %d %d", &d.b_date, &d.b_month, &d.b_year);
+
+/* Pass structure by reference */
+findAge(&d);
+
+/* Display calculated age */
+printf("Present Age Years: %d Months: %d Days: %d",
+       d.cal_year, d.cal_month, d.cal_date);
+
+return 0;
+}
+
+/* Function definition */ void findAge(struct date *d) { int month[] = {31,28,31,30,31,30,31,31,30,31,30,31};
+
+/* If birth date is greater than current date */
+if (d->b_date > d->c_date) {
+    d->c_date += month[d->c_month - 2];
+    d->c_month--;
+}
+
+/* If birth month is greater than current month */
+if (d->b_month > d->c_month) {
+    d->c_year--;
+    d->c_month += 12;
+}
+
+/* Calculate age */
+d->cal_date  = d->c_date  - d->b_date;
+d->cal_month = d->c_month - d->b_month;
+d->cal_year  = d->c_year  - d->b_year;
+}
 # Output:
+
+<img width="1511" height="711" alt="image" src="https://github.com/user-attachments/assets/bbd06572-3167-4ee7-98d0-aae7bad7c6c4" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -202,7 +393,26 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+union abc { int a; char b; };
+
+int main() { union abc var; // union variable union abc *ptr; // pointer to union
+
+ptr = &var;             // assign address
+
+var.a = 90;             // store integer value
+
+/* Access using pointer */
+printf("Integer value: %d\n", ptr->a);
+printf("Character value: %c\n", ptr->b);
+
+return 0;
+}
 # Output:
+
+<img width="1334" height="652" alt="image" src="https://github.com/user-attachments/assets/58f4082a-1f05-456d-af01-86bf9d68a94a" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
