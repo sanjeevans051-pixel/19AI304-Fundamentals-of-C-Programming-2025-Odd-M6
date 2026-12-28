@@ -33,60 +33,47 @@ To develop a C program using the static storage class in a function with a param
 ### Step 8:
   Stop
 # Program:
----
 #include <stdio.h>
 
-struct employee {
-    int eno;
-    char ename[50];
-    float salary;
-};
+struct employee { int eno; char ename[50]; float salary; };
 
-int main() {
-    struct employee e[100];
-    int n, i;
-    float high;
+int main() { struct employee e[100]; int n, i; float high;
 
-    /* Input number of employees */
-    scanf("%d", &n);
+/* Input number of employees */
+scanf("%d", &n);
 
-    /* Input employee details */
-    for (i = 0; i < n; i++) {
-        scanf("%d", &e[i].eno);
-        getchar();  // clear newline
-        fgets(e[i].ename, sizeof(e[i].ename), stdin);
-        scanf("%f", &e[i].salary);
-    }
-
-    /* Initialize highest salary */
-    high = e[0].salary;
-
-    /* Find highest salary */
-    for (i = 1; i < n; i++) {
-        if (e[i].salary > high) {
-            high = e[i].salary;
-        }
-    }
-
-    /* Print employee(s) with highest salary */
-    printf("Employee(s) with Highest Salary:\n");
-    for (i = 0; i < n; i++) {
-        if (e[i].salary == high) {
-            printf("Employee No: %d\n", e[i].eno);
-            printf("Employee Name: %s", e[i].ename);
-            printf("Salary: %.2f\n", e[i].salary);
-        }
-    }
-
-    return 0;
+/* Input employee details */
+for (i = 0; i < n; i++) {
+    scanf("%d", &e[i].eno);
+    getchar();  // clear newline
+    fgets(e[i].ename, sizeof(e[i].ename), stdin);
+    scanf("%f", &e[i].salary);
 }
----
-# Output:
 
+/* Initialize highest salary */
+high = e[0].salary;
 
-![alt text](<M6 (1).png>)
+/* Find highest salary */
+for (i = 1; i < n; i++) {
+    if (e[i].salary > high) {
+        high = e[i].salary;
+    }
+}
 
+/* Print employee(s) with highest salary */
+printf("Employee(s) with Highest Salary:\n");
+for (i = 0; i < n; i++) {
+    if (e[i].salary == high) {
+        printf("Employee No: %d\n", e[i].eno);
+        printf("Employee Name: %s", e[i].ename);
+        printf("Salary: %.2f\n", e[i].salary);
+    }
+}
 
+return 0;
+}
+#Output:
+<img width="1612" height="707" alt="image" src="https://github.com/user-attachments/assets/b5c3497f-1e65-4842-97d4-594ba2431e3a" />
 
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
@@ -212,9 +199,7 @@ int divide(int a, int b) {
 # Output:
 
 
-
-![alt text](<M6 (2).png>)
-
+<img width="1606" height="707" alt="image" src="https://github.com/user-attachments/assets/a825a03e-c533-4651-a2dc-b86ed2928b5b" />
 
 
 # Result: 
@@ -309,9 +294,8 @@ int main() {
 }
 ---
 # Output:
+<img width="1592" height="669" alt="image" src="https://github.com/user-attachments/assets/7f50d9f7-4396-4344-86fc-3f9c273a3b66" />
 
-
-![alt text](<M6 (3).png>)
 
 
 
@@ -411,12 +395,7 @@ void findAge(struct date *d) {
 }
 ---
 # Output:
-
-
-
-![alt text](<M6 (4).png>)
-
-
+<img width="1511" height="711" alt="image" src="https://github.com/user-attachments/assets/6cbd3b9f-5df0-4677-b9d8-98e99e19bca4" />
 
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
@@ -477,15 +456,7 @@ int main() {
 }
 ---
 # Output:
-
-
-
-
-![alt text](<M6 (5).png>)
-
-
-
-
+<img width="1334" height="652" alt="image" src="https://github.com/user-attachments/assets/3fd24d89-fc1c-4ac7-85f3-4ee33af7c34f" />
 
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
